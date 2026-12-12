@@ -15,7 +15,7 @@
 const view=document.querySelector('#viewer'), canvas=view.querySelector('canvas'),err=document.querySelector('#error');
 const announce=(t)=>{const h=document.querySelector('#hint');h.textContent=t;h.hidden=!t};
 async function start(){
-const T=await import('https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js');
+const T=await import('./three.module.min.js');
 const D=JSON.parse(document.querySelector('#scene-data').textContent), W=217.375,L=191.333, V=(x,y,z)=>new T.Vector3(x-W/2,z,y-L/2),pi=Math.PI;
 let renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
 const scene=new T.Scene();scene.background=new T.Color('#e8e2d6');scene.fog=new T.Fog('#e8e2d6',460,880);
